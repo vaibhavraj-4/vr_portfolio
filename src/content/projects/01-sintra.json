@@ -1,21 +1,21 @@
 {
   "title": "SINTRA Stability Analytics",
-  "status": "Active",
-  "statusLabel": "Active · Phase 1 of 10",
+  "status": "Shipped",
+  "statusLabel": "Delivered",
   "section": "Production Work",
-  "summary": "4-layer real-time analytics on UWB indoor tracking",
-  "description": "A 4-layer real-time analytics stack on top of a UWB + camera indoor tracking platform for a European industrial IoT client. Turns millions of raw x/y/z coordinates into per-asset stability scores, device health classes, zone quality tiers, and alerts — before operators notice problems.<br /><br /><strong>Layer A — Source:</strong> x/y/z positions from InfluxDB or REST (swappable via config).<br /><strong>Layer B — ETL:</strong> jitter calculation, scoring, classification, Tile38 zone enrichment, incremental processing with state tracking.<br /><strong>Layer C — Visualization:</strong> 3 Grafana dashboards, 21 panels, 5 interactive filters.<br /><strong>Layer D — Alerting:</strong> 6 alert rules with WARNING / CRITICAL severity.<br /><br /><strong>Results:</strong> 16 assets tracked across a 9-hour trade-fair session with 12,732 one-minute windows processed. Median stability 82.7 / 100; 90% classified GREEN.",
-  "image": "/projects/sintra-dashboard.svg",
+  "summary": "Real-time stability scoring for indoor asset tracking",
+  "description": "An analytics system for SINFOSY's SINTRA indoor tracking platform. It turns raw x/y/z positions into clear answers: is tracking stable, are devices healthy, are zones well covered, and which assets are missing right now?<br /><br /><strong>Pipeline:</strong> every five minutes, Python reads only the new positions and scores each asset for jitter, jumps and signal gaps.<br /><strong>Dashboards:</strong> five Grafana dashboards, including a live floorplan map and an admin console.<br /><strong>Alerts:</strong> batched summary emails for unstable assets, silent devices, poor zones and a stopped pipeline.<br /><strong>Control API:</strong> a FastAPI service to run, schedule and tune the system from Grafana.<br /><br /><strong>Results:</strong> at a 9-hour trade fair it scored 12,732 one-minute windows across 16 assets, 90% of them green. It recovered from an 11.5-hour source outage with no data loss, and a 24-hour reprocess takes 121 seconds.",
+  "image": "/projects/sintra-stability.jpg",
+  "link": "/projects/case-studies/sintra-stability.pdf",
+  "linkLabel": "Read case study →",
   "tags": [
     "Python",
     "pandas",
     "InfluxDB",
     "Grafana",
-    "Flux",
-    "Tile38",
+    "FastAPI",
     "ETL"
   ],
   "order": 10,
-  "featured": true,
-  "linkLabel": "Read case study →"
+  "featured": true
 }

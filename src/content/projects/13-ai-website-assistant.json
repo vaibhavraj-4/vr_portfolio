@@ -1,0 +1,21 @@
+{
+  "title": "AI Website Assistant",
+  "status": "Shipped",
+  "statusLabel": "Delivered",
+  "section": "Production Work",
+  "summary": "A chat assistant live on a client website",
+  "description": "A floating chat widget on a WordPress site, answered by an OpenAI model through a separate Python service.<br /><br /><strong>Widget:</strong> a floating button and chat window designed to match the site.<br /><strong>Backend:</strong> a Flask service on AWS EC2, so the AI key never reaches the browser.<br /><strong>Memory:</strong> conversations are stored in SQL Server, so any worker process can continue any chat.<br /><br /><strong>Results:</strong> live on the client's website. Moving conversations to a shared database fixed a bug where the assistant forgot what had been said.",
+  "image": "/projects/ai-website-assistant.jpg",
+  "link": "/projects/case-studies/ai-website-assistant.pdf",
+  "linkLabel": "Read case study →",
+  "tags": [
+    "Python",
+    "Flask",
+    "OpenAI API",
+    "SQL Server",
+    "AWS EC2",
+    "JavaScript"
+  ],
+  "order": 15,
+  "featured": false
+}

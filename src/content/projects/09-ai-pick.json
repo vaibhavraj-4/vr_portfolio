@@ -1,0 +1,20 @@
+{
+  "title": "SINTRA AI Pick",
+  "status": "Shipped",
+  "statusLabel": "Delivered",
+  "section": "Production Work",
+  "summary": "3D asset positions from one phone photo",
+  "description": "An Android app and Python service for SINFOSY that find the 3D position of every QR-labelled asset in a single phone photo.<br /><br /><strong>Android app:</strong> full-resolution capture, review, upload, results and scan history, plus capture triggered from the server.<br /><strong>Positioning service:</strong> reads every QR code, works out where the camera was from fixed reference codes, then places each asset in X/Y/Z.<br /><strong>Safe results:</strong> unreliable photos are rejected, and an older photo never replaces a newer position.<br /><br /><strong>Results:</strong> 3D error of 0.9 to 7.5 cm on our measured test rigs at up to 6 m, inside the 10 cm target. All three milestones delivered.",
+  "image": "/projects/sintra-ai-pick.jpg",
+  "link": "/projects/case-studies/sintra-ai-pick.pdf",
+  "linkLabel": "Read case study →",
+  "tags": [
+    "Kotlin",
+    "Camera2",
+    "Python",
+    "FastAPI",
+    "OpenCV"
+  ],
+  "order": 11,
+  "featured": true
+}

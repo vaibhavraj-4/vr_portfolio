@@ -7,9 +7,9 @@ const hero = defineCollection({
   type: 'data',
   schema: z.object({
     name: z.string().default('Vaibhav Raj'),
-    role: z.string().default('AI/ML Engineer · ATH Infosystems'),
+    role: z.string().default('AI/ML Engineer'),
     tagline: z.string().default('Programmer / Developer / Creator'),
-    status: z.string().default('Engaged · SINTRA Phase 1 of 10'),
+    status: z.string().default('SINTRA delivered'),
   }),
 });
 

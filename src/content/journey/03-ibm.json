@@ -13,6 +13,6 @@
   ],
   "logo": "/icons/02_8-bar-reverse.svg",
   "order": 30,
-  "side": "left",
+  "side": "right",
   "current": false
 }

@@ -1,0 +1,18 @@
+{
+  "title": "AI/ML Engineer",
+  "org": "GYPR Pvt. Ltd.",
+  "dateRange": "October 2024 — November 2025",
+  "location": "Sector 63, Noida · India",
+  "description": "Engineered end-to-end machine learning and data pipelines that shortened model evaluation and workflow turnaround times. Built automated data validation, feature preprocessing and monitoring routines in Python, and worked with other teams to deploy production-ready AI/ML modules and reporting tools.",
+  "skills": [
+    "Python",
+    "ML Pipelines",
+    "Data Validation",
+    "Feature Engineering",
+    "Monitoring"
+  ],
+  "logo": "/icons/gypr-logo.png",
+  "order": 15,
+  "side": "right",
+  "current": false
+}

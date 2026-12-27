@@ -24,3 +24,24 @@ pnpm-debug.log*
 # VS Code
 .vscode/*
 !.vscode/extensions.json
+
+# Projects waiting for permission: visible locally, not pushed to GitHub.
+# Delete a block below once that project may be published.
+src/content/projects/10-aws-bedrock.json
+public/projects/aws-bedrock-agentcore.jpg
+public/projects/case-studies/aws-bedrock-agentcore.pdf
+
+src/content/projects/11-microsoft-oauth2.json
+public/projects/microsoft-oauth2-email.jpg
+public/projects/case-studies/microsoft-oauth2-email.pdf
+
+src/content/projects/12-student-withdrawal.json
+public/projects/student-withdrawal-prediction.jpg
+public/projects/case-studies/student-withdrawal-prediction.pdf
+
+src/content/projects/14-monitoring-analytics.json
+public/projects/ai-monitoring-analytics.jpg
+public/projects/case-studies/ai-monitoring-analytics.pdf
+
+# Private files moved out of the public folder
+not-published/
