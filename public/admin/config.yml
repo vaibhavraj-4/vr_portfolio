@@ -16,8 +16,8 @@ public_folder: "/uploads"
 # Editorial workflow = draft/review/publish flow (change to "simple" for instant publish)
 publish_mode: simple
 
-site_url: https://vaibhavraj.dev
-display_url: https://vaibhavraj.dev
+site_url: https://vaibhavraj4.netlify.app
+display_url: https://vaibhavraj4.netlify.app
 logo_url: /icons/vaibhav_logo.png
 
 # ====================================================================
@@ -194,6 +194,7 @@ collections:
     summary: "{{title}}"
     fields:
       - { name: "title", label: "Award title", widget: "string" }
+      - { name: "kind", label: "Kind", widget: "select", options: ["Award", "Letter"], default: "Award", hint: "Letters are shown in their own group" }
       - { name: "image", label: "Image", widget: "image" }
       - { name: "link", label: "Link URL", widget: "string", required: false }
       - { name: "order", label: "Sort order", widget: "number", value_type: "int", default: 100 }

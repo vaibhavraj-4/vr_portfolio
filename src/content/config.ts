@@ -108,6 +108,7 @@ const awards = defineCollection({
   type: 'data',
   schema: z.object({
     title: z.string(),
+    kind: z.enum(['Award', 'Letter']).default('Award'), // letters get their own group
     image: z.string(),
     link: z.string().optional(),
     order: z.number().default(100),
