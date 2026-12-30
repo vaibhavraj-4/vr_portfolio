@@ -1,6 +1,10 @@
 ---
 import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import SignalTrace from './SignalTrace.astro';
+
 const hero = await getEntry('hero', 'index');
+const about = await getEntry('about', 'index');
 const contact = await getEntry('contact', 'index');
 
 const data = hero?.data ?? {
@@ -9,64 +13,71 @@ const data = hero?.data ?? {
   tagline: 'Programmer / Developer / Creator',
   status: 'SINTRA delivered',
 };
-const socials = contact?.data;
+
+// The rotating lines come from the About content ("typedStrings").
+// The last one is what shows without JavaScript and with reduced motion.
+const phrases = about?.data.typedStrings ?? [];
+const restingPhrase = phrases[phrases.length - 1];
+
+const c = contact?.data;
+const resumeUrl = c?.resumeUrl ?? '/resume.pdf';
 ---
 
-<section id="hero" class="hero-section" aria-label="Introduction">
-  <aside class="social-sidebar" aria-label="Social links">
-    <ul>
-      {socials?.linkedin && (
-        <li>
-          <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <img src="/icons/linkedin-logo.png" alt="" onerror="this.style.visibility='hidden'" />
-          </a>
-        </li>
-      )}
-      {socials?.github && (
-        <li>
-          <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <img src="/icons/github-logo.png" alt="" onerror="this.style.visibility='hidden'" />
-          </a>
-        </li>
-      )}
-      {socials?.email && (
-        <li>
-          <a href={`mailto:${socials.email}`} aria-label="Email">
-            <img src="/icons/mail.png" alt="" onerror="this.style.visibility='hidden'" />
-          </a>
-        </li>
-      )}
-      {socials?.facebook && (
-        <li>
-          <a href={socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <img src="/icons/facebook.png" alt="" onerror="this.style.visibility='hidden'" />
-          </a>
-        </li>
-      )}
-      {socials?.instagram && (
-        <li>
-          <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <img src="/icons/insta.png" alt="" onerror="this.style.visibility='hidden'" />
-          </a>
-        </li>
-      )}
-    </ul>
-  </aside>
-
-  <div id="large-header" class="large-header">
-    <div id="particles-js" aria-hidden="true"></div>
-
-    <div class="hero-content">
-      <h1 class="main-title">{data.name}</h1>
-      <p class="role-line">{data.role}</p>
-      <p class="information">{data.tagline}</p>
+<section id="hero" class="hero" aria-label="Introduction" tabindex="-1">
+  <div class="container hero-inner">
+    <div class="hero-masthead">
+      <p class="hero-role">{data.role}</p>
+      <p class="hero-tagline">{data.tagline}</p>
     </div>
 
-    <a href="#about" class="scroll-cue" aria-label="Scroll to About">
-      <span>Scroll</span>
-      <svg width="14" height="30" viewBox="0 0 14 30" fill="none" aria-hidden="true">
-        <path d="M7 0V26M7 26L1 20M7 26L13 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-    </a>
+    <h1 class="hero-name">{data.name}</h1>
+
+    {
+      restingPhrase && (
+        <p class="hero-typed" data-typed={JSON.stringify(phrases)}>
+          <span class="visually-hidden">{phrases.join(' ')}</span>
+          <span class="typed-text" aria-hidden="true">{restingPhrase}</span>
+        </p>
+      )
+    }
+
+    <div class="hero-actions">
+      <a class="button" href="#projects">View projects</a>
+      <a class="button button-quiet" href={resumeUrl} target="_blank" rel="noopener noreferrer">
+        Résumé
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+
+      {
+        c && (
+          <ul class="social-list">
+            {c.linkedin && (
+              <li>
+                <a href={c.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <Icon name="linkedin" size={20} />
+                </a>
+              </li>
+            )}
+            {c.github && (
+              <li>
+                <a href={c.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <Icon name="github" size={20} />
+                </a>
+              </li>
+            )}
+            <li>
+              <a href={`mailto:${c.email}`} aria-label="Email">
+                <Icon name="mail" size={20} />
+              </a>
+            </li>
+          </ul>
+        )
+      }
+    </div>
+
+    <!-- Drawn by /hero-surface.js. Decorative, so hidden from screen readers. -->
+    <canvas class="hero-surface" data-surface aria-hidden="true"></canvas>
   </div>
+
+  <SignalTrace />
 </section>

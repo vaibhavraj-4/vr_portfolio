@@ -1,116 +1,186 @@
 ---
 import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import ZoomImage from './ZoomImage.astro';
+import { parseDescription, splitLinkLabel } from '../lib/content';
 
-const all = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
-// Group by section
-const sections = [
-  'Production Work',
-  'Internship',
-  'Academic ML',
-  'For Fun',
-] as const;
-
-const grouped = sections.map((section) => ({
-  section,
-  heading:
-    section === 'Production Work'
-      ? 'Production Work'
-      : section === 'Internship'
-      ? 'Internship — Opstree Solutions'
-      : section === 'Academic ML'
-      ? 'Academic ML'
-      : 'For Fun',
-  items: all.filter((p) => p.data.section === section),
-}));
-
-const statusClass = (s?: string) => {
-  if (!s) return '';
-  if (s.toLowerCase() === 'active') return 'live';
-  if (s.toLowerCase() === 'shipped') return 'shipped';
-  return 'shipped';
-};
+// Groups, in display order. "layout" picks how the projects in a group are drawn:
+//   feature  one row per project: cover on the left, full write-up on the right
+//   card     two cards across, cover on top
+//   compact  small thumbnail beside a title
+const groups = [
+  { section: 'Production Work', heading: 'Production Work', layout: 'feature' },
+  { section: 'Internship', heading: 'Internship — Opstree Solutions', layout: 'card' },
+  { section: 'Academic ML', heading: 'Academic ML', layout: 'card' },
+  { section: 'For Fun', heading: 'For Fun', layout: 'compact' },
+]
+  .map((group) => ({
+    ...group,
+    items: all
+      .filter((project) => project.data.section === group.section)
+      .map((project) => ({
+        ...project.data,
+        action: project.data.link ? splitLinkLabel(project.data.linkLabel) : undefined,
+      })),
+  }))
+  .filter((group) => group.items.length > 0);
 ---
 
-<section id="projects" class="projects-section">
+<section id="projects" class="section" aria-labelledby="projects-title" tabindex="-1">
   <div class="container">
-    <div class="projects-head">
-      <h2 class="section-heading">Projects</h2>
-      <p class="section-lead">
-        Systems delivered for clients, plus a handful of earlier ML and
-        automation projects.
-      </p>
+    <div class="row row-head">
+      <div class="row-key">
+        <h2 class="key-title" id="projects-title">Projects</h2>
+      </div>
+      <div class="row-value">
+        <p class="section-lead">
+          Systems delivered for clients, plus a handful of earlier ML and automation projects.
+        </p>
+      </div>
     </div>
 
-    {grouped.map((group) =>
-      group.items.length > 0 ? (
-        <>
-          <h3 class="subsection-heading">{group.heading}</h3>
+    {
+      groups.map((group) =>
+        group.layout === 'feature' ? (
+          <div class="group group-rows">
+            <h3 class="group-title">{group.heading}</h3>
 
-          {group.section === 'For Fun' ? (
-            <div class="fun-grid">
-              {group.items.map((p) => (
-                <div class="fun-card" data-aos="fade-up">
-                  {p.data.image && (
-                    <img
-                      src={p.data.image}
-                      alt={p.data.title}
-                      onerror="this.style.display='none'"
+            {group.items.map((p) => (
+              <article class="row project">
+                <div class="row-key row-key-sticky">
+                  {p.image && (
+                    <ZoomImage
+                      class="project-cover"
+                      src={p.image}
+                      alt={`${p.title}: project overview`}
+                      caption={p.title}
                     />
                   )}
-                  <h4>{p.data.title}</h4>
-                  <p>{p.data.summary}</p>
-                  {p.data.link && (
-                    <a
-                      href={p.data.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-link"
-                    >
-                      {p.data.linkLabel}
+                </div>
+
+                <div class="row-value project-body">
+                  <header class="project-head">
+                    <h4 class="project-title">{p.title}</h4>
+                    {p.statusLabel && <span class="badge">{p.statusLabel}</span>}
+                  </header>
+                  <p class="project-summary">{p.summary}</p>
+
+                  {parseDescription(p.description).map((block) => {
+                    if (block.type === 'details') {
+                      return (
+                        <dl class="detail-list">
+                          {block.items.map((item) => (
+                            <div class="detail">
+                              <dt>{item.label}</dt>
+                              <dd set:html={item.html} />
+                            </div>
+                          ))}
+                        </dl>
+                      );
+                    }
+                    if (block.type === 'result') {
+                      return (
+                        <div class="result">
+                          <p class="result-label">{block.label}</p>
+                          <p class="result-text" set:html={block.html} />
+                        </div>
+                      );
+                    }
+                    return <p class="prose" set:html={block.html} />;
+                  })}
+
+                  {p.tags.length > 0 && (
+                    <p class="taglist">
+                      <span class="visually-hidden">Built with: </span>
+                      {p.tags.join(', ')}
+                    </p>
+                  )}
+
+                  {p.link && p.action && (
+                    <a class="text-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                      {p.action.text}
+                      <Icon name={p.action.arrow} size={16} />
                     </a>
                   )}
                 </div>
-              ))}
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="row group">
+            <div class="row-key row-key-sticky">
+              <h3 class="group-title">{group.heading}</h3>
             </div>
-          ) : (
-            group.items.map((p) => (
-              <div class="project" data-aos="fade-up">
-                <h4>
-                  {p.data.title}
-                  {p.data.statusLabel && (
-                    <span class={`status-chip ${statusClass(p.data.status)}`}>
-                      {p.data.statusLabel}
-                    </span>
-                  )}
-                </h4>
-                <div class="project-content">
-                  {p.data.image && (
-                    <img
-                      src={p.data.image}
-                      alt={p.data.title}
-                      onerror="this.style.display='none'"
-                    />
-                  )}
-                  <p set:html={p.data.description} />
-                  {p.data.link && (
-                    <a
-                      href={p.data.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-link"
-                    >
-                      {p.data.linkLabel}
-                    </a>
-                  )}
+
+            <div class="row-value">
+              {group.layout === 'card' && (
+                <div class="card-grid">
+                  {group.items.map((p) => (
+                    <article class="card">
+                      {p.image && (
+                        <ZoomImage
+                          class="card-cover"
+                          src={p.image}
+                          alt={`${p.title}: project overview`}
+                          caption={p.title}
+                        />
+                      )}
+                      <header class="project-head">
+                        <h4 class="card-title">{p.title}</h4>
+                        {p.statusLabel && <span class="badge">{p.statusLabel}</span>}
+                      </header>
+                      <p class="project-summary">{p.summary}</p>
+                      <p class="prose" set:html={p.description} />
+                      {p.tags.length > 0 && (
+                        <p class="taglist">
+                          <span class="visually-hidden">Built with: </span>
+                          {p.tags.join(', ')}
+                        </p>
+                      )}
+                      {p.link && p.action && (
+                        <a class="text-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                          {p.action.text}
+                          <Icon name={p.action.arrow} size={16} />
+                        </a>
+                      )}
+                    </article>
+                  ))}
                 </div>
-              </div>
-            ))
-          )}
-        </>
-      ) : null
-    )}
+              )}
+
+              {group.layout === 'compact' && (
+                <div class="compact-grid">
+                  {group.items.map((p) => (
+                    <article class="compact">
+                      {p.image && (
+                        <ZoomImage
+                          class="compact-thumb"
+                          src={p.image}
+                          alt={`${p.title}: preview`}
+                          caption={p.title}
+                          hint={false}
+                        />
+                      )}
+                      <div>
+                        <h4 class="compact-title">{p.title}</h4>
+                        <p class="project-summary">{p.summary}</p>
+                        {p.link && p.action && (
+                          <a class="text-link" href={p.link} target="_blank" rel="noopener noreferrer">
+                            {p.action.text}
+                            <Icon name={p.action.arrow} size={16} />
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )
+      )
+    }
   </div>
 </section>

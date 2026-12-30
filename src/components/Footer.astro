@@ -1,0 +1,68 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+const hero = await getEntry('hero', 'index');
+const contact = await getEntry('contact', 'index');
+
+const name = hero?.data.name ?? 'Vaibhav Raj';
+const role = hero?.data.role ?? 'AI/ML Engineer';
+const c = contact?.data;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">
+      <span class="footer-name">{name}</span>
+      <span class="footer-role">{role}</span>
+    </p>
+
+    {
+      c && (
+        <ul class="social-list">
+          {c.linkedin && (
+            <li>
+              <a href={c.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <Icon name="linkedin" size={20} />
+              </a>
+            </li>
+          )}
+          {c.github && (
+            <li>
+              <a href={c.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <Icon name="github" size={20} />
+              </a>
+            </li>
+          )}
+          <li>
+            <a href={`mailto:${c.email}`} aria-label="Email">
+              <Icon name="mail" size={20} />
+            </a>
+          </li>
+          {c.instagram && (
+            <li>
+              <a href={c.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <Icon name="instagram" size={20} />
+              </a>
+            </li>
+          )}
+          {c.facebook && (
+            <li>
+              <a href={c.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <Icon name="facebook" size={20} />
+              </a>
+            </li>
+          )}
+        </ul>
+      )
+    }
+
+    <p class="footer-copy">© {year} {name}. Made with care.</p>
+
+    <a class="footer-top" href="#hero">
+      Back to top
+      <Icon name="arrow-up" size={16} />
+    </a>
+  </div>
+</footer>

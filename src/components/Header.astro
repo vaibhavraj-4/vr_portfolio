@@ -1,52 +1,68 @@
 ---
 import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+const hero = await getEntry('hero', 'index');
 const contact = await getEntry('contact', 'index');
+
+const name = hero?.data.name ?? 'Vaibhav Raj';
 const resumeUrl = contact?.data.resumeUrl ?? '/resume.pdf';
+
+const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'credentials', label: 'Credentials' },
+  { id: 'contact', label: 'Contact' },
+];
 ---
 
 <header class="site-header">
-  <div class="container nav-container">
-    <a href="#hero" class="nav-brand" aria-label="Home">
-      <img src="/icons/vaibhav_logo.png" alt="VR" onerror="this.style.display='none'" />
-      <span>Vaibhav Raj</span>
-    </a>
+  <div class="container header-inner">
+    <a class="brand" href="#hero">{name}</a>
 
-    <nav class="primary-nav" aria-label="Section navigation">
-      <ul>
-        <li><a href="#about" data-nav="about">About</a></li>
-        <li><a href="#journey" data-nav="journey">Journey</a></li>
-        <li><a href="#projects" data-nav="projects">Projects</a></li>
-        <li><a href="#credentials" data-nav="credentials">Credentials</a></li>
-        <li><a href="#contact" data-nav="contact">Contact</a></li>
-        <li>
-          <a
-            class="nav-resume"
-            href={resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer">Resume ↗</a>
+    <!--
+      One list for every screen size. On narrow screens it is a native popover
+      opened by the Menu button; on wide screens CSS lays it out inline.
+    -->
+    <nav class="site-nav" aria-label="Primary">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        aria-controls="site-menu"
+      >
+        <Icon name="menu" size={18} />
+        <span>Menu</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {
+          sections.map((section) => (
+            <li>
+              <a href={`#${section.id}`}>{section.label}</a>
+            </li>
+          ))
+        }
+        <li class="site-menu-action">
+          <a class="button button-small" href={resumeUrl} target="_blank" rel="noopener noreferrer">
+            Résumé
+            <Icon name="arrow-up-right" size={16} />
+          </a>
         </li>
       </ul>
     </nav>
 
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <!-- Shown by scripts.js once it can work. Both labels are in the markup; CSS shows the one that applies. -->
+    <button class="theme-toggle" type="button" data-theme-toggle hidden>
+      <span class="theme-toggle-to-dark">
+        <Icon name="moon" size={18} />
+        <span class="visually-hidden">Switch to the dark theme</span>
+      </span>
+      <span class="theme-toggle-to-light">
+        <Icon name="sun" size={18} />
+        <span class="visually-hidden">Switch to the light theme</span>
+      </span>
     </button>
-  </div>
-
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <ul>
-      <li><a href="#about" data-nav="about">About</a></li>
-      <li><a href="#journey" data-nav="journey">Journey</a></li>
-      <li><a href="#projects" data-nav="projects">Projects</a></li>
-      <li><a href="#credentials" data-nav="credentials">Credentials</a></li>
-      <li><a href="#contact" data-nav="contact">Contact</a></li>
-      <li>
-        <a
-          class="nav-resume"
-          href={resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer">Resume ↗</a>
-      </li>
-    </ul>
   </div>
 </header>

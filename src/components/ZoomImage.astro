@@ -1,0 +1,38 @@
+---
+// A thumbnail that opens the full image in the viewer (see Lightbox.astro).
+// It is a plain link to the image file, so it still works without JavaScript.
+import Icon from './Icon.astro';
+import { assetUrl } from '../lib/content';
+import { getImageSize } from '../lib/image-size.js';
+
+interface Props {
+  src: string;
+  alt: string;
+  /** Text shown under the enlarged image. Defaults to the alt text. */
+  caption?: string;
+  class?: string;
+  /** Show the small "enlarge" mark on hover. */
+  hint?: boolean;
+}
+
+const { src, alt, caption = alt, class: className, hint = true } = Astro.props;
+const size = getImageSize(src);
+---
+
+<a class:list={['zoom', className]} href={assetUrl(src)} data-zoom data-caption={caption}>
+  <img
+    src={assetUrl(src)}
+    alt={alt}
+    width={size?.width}
+    height={size?.height}
+    loading="lazy"
+    decoding="async"
+  />
+  {
+    hint && (
+      <span class="zoom-hint" aria-hidden="true">
+        <Icon name="expand" size={14} />
+      </span>
+    )
+  }
+</a>

@@ -1,46 +1,69 @@
 ---
 import { getCollection } from 'astro:content';
+import { assetUrl, splitParagraphs } from '../lib/content';
 
-const entries = (await getCollection('journey')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const entries = (await getCollection('journey')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section id="journey" class="journey-section">
+<section id="journey" class="section" aria-labelledby="journey-title" tabindex="-1">
   <div class="container">
-    <div class="journey-head">
-      <h2 class="section-heading">Journey</h2>
-      <p class="section-lead">
-        Roles where I've applied what I know and learned what I didn't.
-      </p>
+    <div class="row row-head">
+      <div class="row-key">
+        <h2 class="key-title" id="journey-title">Journey</h2>
+      </div>
+      <div class="row-value">
+        <p class="section-lead">Roles where I've applied what I know and learned what I didn't.</p>
+      </div>
     </div>
 
-    <div class="timeline">
-      {entries.map((entry) => (
-        <div class={`timeline-container ${entry.data.side}`} data-aos="fade-up">
-          <div class="timeline-content">
-            {entry.data.logo && (
-              <img
-                src={entry.data.logo}
-                alt={entry.data.org}
-                class="timeline-logo"
-                onerror="this.style.display='none'"
-              />
+    {
+      entries.map((entry) => (
+        <article class="row entry">
+          <div class="row-key">
+            <p class="entry-date">{entry.data.dateRange}</p>
+            {entry.data.current && (
+              <p class="entry-current">
+                <span class="status-dot" aria-hidden="true" />
+                Current role
+              </p>
             )}
-            <h3>{entry.data.title}</h3>
-            <h4>{entry.data.org}</h4>
-            <p set:html={entry.data.description} />
-            {entry.data.skills.length > 0 && (
-              <div class="timeline-skills">
-                {entry.data.skills.map((tag) => (
-                  <div class="skill-tag">{tag}</div>
-                ))}
-              </div>
-            )}
-            <span class="timeline-date">{entry.data.dateRange}</span>
           </div>
-        </div>
-      ))}
-    </div>
+          <div class="row-value">
+            <header class="entry-head">
+              <div>
+                <h3 class="entry-title">{entry.data.title}</h3>
+                <p class="entry-org">
+                  <span class="entry-org-name">{entry.data.org}</span>
+                  {entry.data.location && (
+                    <span class="entry-location">{entry.data.location}</span>
+                  )}
+                </p>
+              </div>
+              {entry.data.logo && (
+                <span class="entry-logo">
+                  <img
+                    src={assetUrl(entry.data.logo)}
+                    alt=""
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              )}
+            </header>
+            {splitParagraphs(entry.data.description).map((paragraph) => (
+              <p class="prose" set:html={paragraph} />
+            ))}
+            {entry.data.skills.length > 0 && (
+              <p class="taglist">
+                <span class="visually-hidden">Skills: </span>
+                {entry.data.skills.join(', ')}
+              </p>
+            )}
+          </div>
+        </article>
+      ))
+    }
   </div>
 </section>

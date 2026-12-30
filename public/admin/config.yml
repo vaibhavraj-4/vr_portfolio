@@ -37,26 +37,26 @@ collections:
         file: "src/content/hero/index.json"
         fields:
           - { name: "name", label: "Name", widget: "string", default: "Vaibhav Raj" }
-          - { name: "role", label: "Role line", widget: "string", hint: "Shows under your name, e.g. 'AI/ML Engineer · ATH Infosystems'" }
-          - { name: "tagline", label: "Tagline", widget: "string", hint: "Italic text at the bottom of the hero" }
-          - { name: "status", label: "Status", widget: "string", hint: "Optional status like 'Engaged · SINTRA Phase 1 of 10'" }
+          - { name: "role", label: "Role line", widget: "string", hint: "Shows above your name in the hero and in the footer, e.g. 'AI/ML Engineer'" }
+          - { name: "tagline", label: "Tagline", widget: "string", hint: "Short line shown at the top right of the hero" }
+          - { name: "status", label: "Status", widget: "string", hint: "Not shown on the site at the moment" }
 
   # ------------------------------------------------------------------
   # ABOUT (single file)
   # ------------------------------------------------------------------
   - name: "about"
     label: "📝 About Section"
-    description: "Typed.js intro strings and About Me prose blocks."
+    description: "Rotating lines under your name and the About prose blocks."
     files:
       - name: "index"
         label: "About Content"
         file: "src/content/about/index.json"
         fields:
           - name: "typedStrings"
-            label: "Typed.js rotating strings"
+            label: "Rotating lines under your name"
             widget: "list"
             field: { name: "string", label: "Phrase", widget: "string" }
-            hint: "Phrases that rotate in the animated typing effect at the top of About."
+            hint: "Phrases typed one after another under your name in the hero. The last one is shown when animation is off."
           - name: "blocks"
             label: "Prose Blocks"
             widget: "list"
@@ -71,7 +71,7 @@ collections:
   - name: "skills"
     label: "🧠 Skills"
     label_singular: "Skill"
-    description: "Individual skills with icons shown in the About section grid."
+    description: "Individual skills with icons, listed by category in the About section."
     folder: "src/content/skills"
     format: "json"
     create: true
@@ -119,7 +119,7 @@ collections:
         widget: "select"
         options: ["left", "right"]
         default: "left"
-        hint: "Which side of the timeline spine this entry appears on (desktop only)"
+        hint: "Not used by the current design (Journey is a single column)"
       - { name: "current", label: "Currently in this role?", widget: "boolean", default: false }
 
   # ------------------------------------------------------------------
@@ -147,7 +147,7 @@ collections:
         widget: "select"
         options: ["Active", "Shipped", "Archived"]
         required: false
-      - { name: "statusLabel", label: "Status badge text", widget: "string", required: false, hint: "Full status shown as chip, e.g. 'Active · Phase 1 of 10'" }
+      - { name: "statusLabel", label: "Status badge text", widget: "string", required: false, hint: "Short status shown beside the title, e.g. 'Delivered'" }
       - { name: "summary", label: "One-line summary", widget: "string" }
       - { name: "description", label: "Full description (HTML allowed)", widget: "text" }
       - { name: "image", label: "Project image", widget: "image", required: false }

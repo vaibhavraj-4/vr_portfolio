@@ -1,0 +1,22 @@
+---
+// Full-size image viewer. Any link marked data-zoom opens its image here
+// (see scripts.js). Without JavaScript those links simply open the image file.
+import Icon from './Icon.astro';
+---
+
+<dialog id="lightbox" class="lightbox" aria-label="Image viewer">
+  <form method="dialog" class="lightbox-close">
+    <button type="submit" class="icon-button" aria-label="Close image viewer" autofocus>
+      <Icon name="close" size={20} />
+    </button>
+  </form>
+  <figure class="lightbox-figure">
+    <!-- 1x1 transparent placeholder; scripts.js swaps in the real image -->
+    <img
+      class="lightbox-image"
+      src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+      alt=""
+    />
+    <figcaption class="lightbox-caption"></figcaption>
+  </figure>
+</dialog>

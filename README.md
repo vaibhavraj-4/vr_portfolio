@@ -25,19 +25,21 @@ astro-portfolio/
 │   │   ├── awards/
 │   │   ├── activities/
 │   │   └── contact/
-│   ├── components/           ← Astro components
+│   ├── components/           ← Astro components (one per section)
+│   ├── lib/                  ← small helpers used by the components
 │   ├── layouts/
 │   └── pages/index.astro     ← the single portfolio page
 ├── public/
 │   ├── admin/
 │   │   ├── index.html        ← Decap CMS loads here → /admin
 │   │   └── config.yml        ← form definitions
-│   ├── icons/                ← logos, favicon, etc.
-│   ├── projects/             ← project images (SVGs)
+│   ├── fonts/                ← Newsreader and Instrument Sans (self-hosted)
+│   ├── icons/                ← logos, favicon PNG, link preview image
+│   ├── projects/             ← project images and case study PDFs
 │   ├── uploads/              ← images uploaded via CMS end up here
-│   ├── styles/global.css
-│   ├── scripts.js
-│   └── particles-config.js
+│   ├── styles/global.css     ← all styling; colours are in section 2, "Tokens"
+│   ├── scripts.js            ← menu, theme switch, hero line, image viewer
+│   └── favicon.svg
 ├── astro.config.mjs
 ├── netlify.toml              ← Netlify deploy settings
 └── package.json
@@ -207,9 +209,8 @@ All files are JSON. Edit, commit, push — Netlify rebuilds automatically.
 
 - Astro framework
 - Decap CMS (formerly Netlify CMS)
-- Fonts: Roboto
-- Icons: various sources, see `public/icons/`
-- Particles: particles.js
-- Animations: AOS, Typed.js
+- Fonts: Newsreader and Instrument Sans (SIL Open Font License, files and licences in `public/fonts/`)
+- Interface icons: Lucide (ISC License), inlined in `src/components/Icon.astro`
+- Logos: various sources, see `public/icons/`
 
 Built with care. © 2026 Vaibhav Raj.

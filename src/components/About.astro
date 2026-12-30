@@ -1,45 +1,87 @@
 ---
 import { getEntry, getCollection } from 'astro:content';
+import { assetUrl, splitParagraphs } from '../lib/content';
+import { getImageSize } from '../lib/image-size.js';
+
+// Logos are shown 18px tall. Wide wordmarks keep their shape up to 44px wide.
+const ICON_HEIGHT = 18;
+function iconSize(path: string) {
+  const size = getImageSize(path);
+  const ratio = size ? size.width / size.height : 1;
+  return {
+    width: Math.round(Math.min(44, Math.max(10, ICON_HEIGHT * ratio))),
+    height: ICON_HEIGHT,
+  };
+}
 
 const about = await getEntry('about', 'index');
-const data = about?.data ?? { typedStrings: [], blocks: [] };
+const blocks = about?.data.blocks ?? [];
 
-// Skills: sort by order then category
-const allSkills = (await getCollection('skills')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+
+// Group skills by category, in the order the categories are defined in the CMS.
+const categories = ['Languages', 'Data & ML', 'Infra', 'APIs & LLMs', 'Other'] as const;
+const skillGroups = categories
+  .map((category) => ({
+    category,
+    items: skills.filter((skill) => skill.data.category === category),
+  }))
+  .filter((group) => group.items.length > 0);
 ---
 
-<section id="about" class="about-section">
-  <div class="typo_animation">
-    <span
-      id="typed-output"
-      class="typing-effect"
-      aria-live="polite"
-      data-strings={JSON.stringify(data.typedStrings)}
-    ></span>
-  </div>
-
+<section id="about" class="section section-about" aria-label="About" tabindex="-1">
   <div class="container">
-    <h3 class="section-heading">Skills</h3>
-    <div class="skills-grid" data-aos="fade-up">
-      {allSkills.map((s) => (
-        <div class="skill">
-          <img
-            src={s.data.icon}
-            alt={s.data.name}
-            onerror="this.style.visibility='hidden'"
-          />
-          <p>{s.data.name}</p>
+    {
+      blocks.map((block, index) => (
+        <div class="row">
+          <div class="row-key">
+            <h2 class="key-title">{block.heading}</h2>
+          </div>
+          <div class="row-value">
+            {splitParagraphs(block.body).map((paragraph) => (
+              <p class={index === 0 ? 'lead' : 'prose'} set:html={paragraph} />
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
+      ))
+    }
 
-    {data.blocks.map((block) => (
-      <>
-        <h2 class="section-heading">{block.heading}</h2>
-        <p class="prose" set:html={block.body} />
-      </>
-    ))}
+    {
+      skillGroups.length > 0 && (
+        <div class="row">
+          <div class="row-key">
+            <h2 class="key-title">Skills</h2>
+          </div>
+          <div class="row-value">
+            <dl class="skills">
+              {skillGroups.map((group) => (
+                <div class="skills-group">
+                  <dt>{group.category}</dt>
+                  <dd>
+                    <ul class="skill-list">
+                      {group.items.map((skill) => (
+                        <li class="skill">
+                          <span class="skill-icon">
+                            <img
+                              src={assetUrl(skill.data.icon)}
+                              alt=""
+                              width={iconSize(skill.data.icon).width}
+                              height={iconSize(skill.data.icon).height}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </span>
+                          {skill.data.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>
