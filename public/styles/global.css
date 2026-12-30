@@ -380,6 +380,42 @@ a {
   }
 }
 
+/* 3D tilt: depth.js sets the angles and the light position while the pointer
+   is over the image. The image settles back when the pointer leaves. */
+.zoom.is-tilting {
+  z-index: 1;
+  transform: perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.03);
+  box-shadow: 0 22px 40px -18px rgb(11 19 43 / 0.45);
+}
+.zoom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--light-x, 50%) var(--light-y, 50%),
+    rgb(255 255 255 / 0.32),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.zoom.is-tilting::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zoom {
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.45s ease;
+  }
+  .zoom.is-tilting {
+    transition-duration: 0.12s;
+  }
+  .zoom::before {
+    transition: opacity 0.3s ease;
+  }
+}
+
 /* Images that failed to load (class added by scripts.js) */
 img.is-broken {
   visibility: hidden;
@@ -1207,6 +1243,25 @@ img.is-broken {
   color: var(--accent);
   font-style: italic;
 }
+/* Gyroscope drawn by depth.js, under the headline */
+.contact-gyro {
+  display: block;
+  inline-size: min(100%, 17rem);
+  block-size: 17rem;
+  margin-block-start: 1.5rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.contact-gyro:active {
+  cursor: grabbing;
+}
+@media (min-width: 54em) {
+  .contact-gyro {
+    inline-size: min(100%, 21rem);
+    block-size: 21rem;
+    margin-block-start: 2rem;
+  }
+}
 .contact-lead {
   max-inline-size: 52ch;
   color: var(--ink-2);
@@ -1378,7 +1433,7 @@ img.is-broken {
 }
 
 /* 14. Motion, print
-   Motion is limited to: the 3D surface, the hero line drawing once, the rotating hero phrase,
+   Motion is limited to: the 3D surface and gyroscope, the image tilt, the hero line drawing once, the rotating hero phrase,
    and the viewer fading in. All of it is off under reduced motion.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
@@ -1429,6 +1484,7 @@ img.is-broken {
   .skip-link,
   .signal,
   .hero-surface,
+  .contact-gyro,
   .zoom-hint,
   .hero-actions,
   .footer-top {

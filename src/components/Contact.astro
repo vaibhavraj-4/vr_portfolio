@@ -11,7 +11,11 @@ const c = contact?.data;
   c && (
     <section id="contact" class="contact" aria-labelledby="contact-title" tabindex="-1">
       <div class="container contact-inner">
-        <h2 class="contact-title" id="contact-title" set:html={c.headline} />
+        <div>
+          <h2 class="contact-title" id="contact-title" set:html={c.headline} />
+          {/* Drawn by /depth.js. Decorative, so hidden from screen readers. */}
+          <canvas class="contact-gyro" data-gyro aria-hidden="true" />
+        </div>
 
         <div class="contact-body">
           <p class="contact-lead">{c.lead}</p>
