@@ -895,6 +895,32 @@ img.is-broken {
 
 /* 9. Journey
    ========================================================================== */
+/* Sand clock beside the introduction (hourglass.js) */
+.journey-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.hourglass {
+  flex: none;
+  inline-size: 8rem;
+  block-size: 8rem;
+  margin-block: -1rem;
+  cursor: pointer;
+}
+@media (min-width: 54em) {
+  .journey-intro {
+    align-items: flex-start;
+  }
+  .hourglass {
+    inline-size: 12.5rem;
+    block-size: 12.5rem;
+    margin-block: -1.5rem;
+    margin-inline-end: -1.5rem;
+  }
+}
+
 .entry-date {
   color: var(--ink-2);
   font-size: 0.9375rem;
@@ -1433,7 +1459,7 @@ img.is-broken {
 }
 
 /* 14. Motion, print
-   Motion is limited to: the 3D surface and gyroscope, the image tilt, the hero line drawing once, the rotating hero phrase,
+   Motion is limited to: the 3D surface, gyroscope and sand clock, the image tilt, the hero line drawing once, the rotating hero phrase,
    and the viewer fading in. All of it is off under reduced motion.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
@@ -1485,6 +1511,7 @@ img.is-broken {
   .signal,
   .hero-surface,
   .contact-gyro,
+  .hourglass,
   .zoom-hint,
   .hero-actions,
   .footer-top {

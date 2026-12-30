@@ -11,8 +11,10 @@ const entries = (await getCollection('journey')).sort((a, b) => a.data.order - b
       <div class="row-key">
         <h2 class="key-title" id="journey-title">Journey</h2>
       </div>
-      <div class="row-value">
+      <div class="row-value journey-intro">
         <p class="section-lead">Roles where I've applied what I know and learned what I didn't.</p>
+        <!-- Drawn by /hourglass.js. Decorative, so hidden from screen readers. -->
+        <canvas class="hourglass" data-hourglass aria-hidden="true"></canvas>
       </div>
     </div>
 
